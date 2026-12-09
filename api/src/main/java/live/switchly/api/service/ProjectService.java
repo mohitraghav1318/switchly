@@ -10,6 +10,7 @@ import live.switchly.api.security.CurrentUser;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Comparator;
 import java.util.List;
@@ -32,6 +33,7 @@ public class ProjectService {
         this.environmentRepository = environmentRepository;
     }
 
+    @Transactional
     public Project create(UUID organizationId, String name) {
         Organization organization = organizationService.findById(organizationId);  // 404 if it doesn't exist
         Project project = projectRepository.save(new Project(UUID.randomUUID(), organization.getId(), name));

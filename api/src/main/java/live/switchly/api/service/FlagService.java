@@ -10,6 +10,7 @@ import live.switchly.api.model.Project;
 import live.switchly.api.repository.FlagEnvironmentStateRepository;
 import live.switchly.api.repository.FlagRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ public class FlagService {
     private final FlagRepository flagRepository;
     private final FlagEnvironmentStateRepository flagEnvironmentStateRepository;
 
+
     public FlagService(ProjectService projectService,
                        FlagRepository flagRepository,
                        FlagEnvironmentStateRepository flagEnvironmentStateRepository) {
@@ -30,6 +32,7 @@ public class FlagService {
         this.flagEnvironmentStateRepository = flagEnvironmentStateRepository;
     }
 
+    @Transactional
     public FlagResponse create(UUID projectId, String key, String name) {
         Project project = projectService.getById(projectId);  // 404 if it doesn't exist
 
