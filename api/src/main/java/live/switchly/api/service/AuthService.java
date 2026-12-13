@@ -95,4 +95,17 @@ public class AuthService {
         }
         return new MeResponse(user.getId(), user.getEmail(), user.getName(), user.isPlatformOwner(), membershipInfo);
     }
+    @Transactional
+    public MemberResponse addMember(UUID organizationId, AddMemberRequest request) {
+        String email = request.email().trim().toLowerCase();
+        if (userRepository.existsByEmail(email)) {
+            throw new ConflictException("An account with email '" + email + "' already exists");
+        }
+
+        String passwordHash = passwordEncoder.encode(request.password());
+        User user = userRepository.save(new User(UUID.randomUUID(), email, passwordHash, request.name()));
+        membershipRepository.save(new Membership(UUID.randomUUID(), user.getId(), organizationId, request.role()));
+
+        return new MemberResponse(user.getId(), user.getEmail(), user.getName(), organizationId, request.role());
+    }
 }
