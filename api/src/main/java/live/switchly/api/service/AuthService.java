@@ -73,9 +73,9 @@ public class AuthService {
     public LoginResponse login(LoginRequest request) {
         String email = request.email().trim().toLowerCase();
 
-        User user = userRepository.findByEmail(email).orElseThrow(() -> new UnauthorizedException("Invalid email"));
+        User user = userRepository.findByEmail(email).orElseThrow(() -> new UnauthorizedException("Invalid email or password"));
         if(!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-            throw new UnauthorizedException("Invalid password");
+            throw new UnauthorizedException("Invalid email or password");
         }
 
         String token = tokenService.createToken(user);
